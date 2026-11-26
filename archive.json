@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-19T05:29:03.599438+00:00",
+  "timestamp": "2026-11-26T06:22:06.956929+00:00",
   "repo": "gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk",
   "labels": [
     {
@@ -2516,9 +2516,17 @@
       "labels": [],
       "body": "This requires a change in the handshake document.",
       "createdAt": "2026-11-05T15:24:52Z",
-      "updatedAt": "2026-11-05T15:24:52Z",
+      "updatedAt": "2026-11-24T11:35:52Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "teiclap",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Will be closed by https://github.com/teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake/pull/56",
+          "createdAt": "2026-11-24T11:35:52Z",
+          "updatedAt": "2026-11-24T11:35:52Z"
+        }
+      ]
     },
     {
       "number": 184,
@@ -2535,6 +2543,34 @@
       "updatedAt": "2026-11-06T09:16:22Z",
       "closedAt": "2026-11-06T09:16:22Z",
       "comments": []
+    },
+    {
+      "number": 188,
+      "id": "I_kwDOKszxDc8AAAABiGubpQ",
+      "title": "SCTP_DTLS_NEW_EPOCH_EVENT doesn't fire after restart",
+      "url": "https://github.com/gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk/issues/188",
+      "state": "OPEN",
+      "author": "teiclap",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "tuexen",
+        "gloinul",
+        "teiclap"
+      ],
+      "labels": [],
+      "body": "Section 8.1.2 fires only for \"a  higher epoch than any previously successfully processed DTLS chunk\"  and has no Restart indication (`sdne_flags` is 0). After a restart,  the previously processed chunks used the old Restart DKC, whose epoch  is always 3 or higher. The new Primary DKC uses epoch 3, which is never higher, so the event cannot fire.\n\nI suggest to make the SCTP_DTLS_NEW_EPOCH_EVENT  to fire any  first time a DKC is successfully used for decrypting a Crypto Chunk\n\nExample: \nwrite(DKC) --> set the DKC and the associated flag \"already used\" to false\n\nif decrypt(chunk,DKC) == SUCCESS and DKC.already_used == false --> send the event SCTP_DTLS_NEW_EPOCH_EVENT \n\nIt will be th KM, according to internal state, to use or discard it.\n",
+      "createdAt": "2026-11-24T14:11:59Z",
+      "updatedAt": "2026-11-24T15:17:46Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "gloinul",
+          "authorAssociation": "OWNER",
+          "body": "I will note that with current formulation also do not trigger for initial keying so it needed to change. \n\n'This event uses the sn_type SCTP_DTLS_NEW_EPOCH_EVENT and is provided whenever a received DTLS chunk was successfully processed with a higher epoch than any previously successfully processed DTLS chunk.'\n\nSo it is just a matter to change the triggering definition to apply to any first received usage. \n",
+          "createdAt": "2026-11-24T15:17:46Z",
+          "updatedAt": "2026-11-24T15:17:46Z"
+        }
+      ]
     }
   ],
   "pulls": [
