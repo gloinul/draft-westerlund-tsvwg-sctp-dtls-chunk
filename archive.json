@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T06:22:06.956929+00:00",
+  "timestamp": "2026-12-03T23:13:23.671063+00:00",
   "repo": "gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk",
   "labels": [
     {
@@ -2507,7 +2507,7 @@
       "id": "I_kwDOKszxDc8AAAABcxvB-Q",
       "title": "Add new key used notifications",
       "url": "https://github.com/gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk/issues/183",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "tuexen",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -2516,8 +2516,8 @@
       "labels": [],
       "body": "This requires a change in the handshake document.",
       "createdAt": "2026-11-05T15:24:52Z",
-      "updatedAt": "2026-11-24T11:35:52Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:42:26Z",
+      "closedAt": "2026-12-03T14:42:26Z",
       "comments": [
         {
           "author": "teiclap",
