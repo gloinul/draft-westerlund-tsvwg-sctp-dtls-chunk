@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-03T23:13:23.671063+00:00",
+  "timestamp": "2026-12-06T05:18:21.031185+00:00",
   "repo": "gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk",
   "labels": [
     {
@@ -2571,6 +2571,38 @@
           "updatedAt": "2026-11-24T15:17:46Z"
         }
       ]
+    },
+    {
+      "number": 189,
+      "id": "I_kwDOKszxDc8AAAABlOpKxA",
+      "title": "Strong requirement on key-management methods to prevent two-time pads for restart DKC",
+      "url": "https://github.com/gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk/issues/189",
+      "state": "OPEN",
+      "author": "gloinul",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "In Section 5.4 the following is stated:\n\n`Implementations will also need to consider the risk of two-time pads, i.e. the usage of the same nonce twice. An SCTP endpoint restarted and sent a number of packets using the restart key context thus using sequence number 1 to 8. If this endpoint restarts again, it is crucial that the restarted endpoint does not reuse sequence number 1 to 8 a second time. Ensuring that a sequence number is never reused in the context of a crash may be hard, thus the simpler solution is to remove a restart key context that is being used from the persistent storage to prevent reuse.`\n\nAs two-time pads are a serious security issue I suggest that we actually strengthen the wording that the key-management method MUST define how it avoids sequence number reused for the restart DKC. The impact of the document would be a new normative requirement on key-management methods. ",
+      "createdAt": "2026-12-04T13:39:45Z",
+      "updatedAt": "2026-12-04T13:39:45Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 190,
+      "id": "I_kwDOKszxDc8AAAABlO1Y2Q",
+      "title": "Post Compromise of restart DKC considerations and mitigation suggestions",
+      "url": "https://github.com/gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk/issues/190",
+      "state": "OPEN",
+      "author": "gloinul",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "The Extended Key Update FATT review and its implication on DTLS chunk did expose one risk with the restart DKC. If the restart DKC has been compromised (e.g. exfiltrated from the endpoint secure storage or memory) then an attacker can mount a man in the middle using the restart DKC by triggering an restart against each of the endpoints. To prevent this MITM to continue exist in the middle the endpoints needs to require that the association is rekeyed and the peer authenticate itself as the claimed identity. \n\nTo prevent this attack from leaking ULP data then the ULP MUST NOT allow any ULP data to be transmitted until the Key-Management has rekeyed from the restart DKC and have the new primary key in place, thus ensuring that the peer can authenticate itself. If the ULP has time critical re-establishment needs then the ULP can consider a trade-off with a limited exposure window. In that case the key-management MUST enforce a strict time-limit in which the rekeying is completed to prevent an unbounded exposure. \n\nThe proposal is that we improve the security considerations and requirement on the key-management to address this risk. ",
+      "createdAt": "2026-12-04T13:51:01Z",
+      "updatedAt": "2026-12-04T13:51:01Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": [
