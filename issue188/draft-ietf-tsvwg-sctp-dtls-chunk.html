@@ -28,22 +28,22 @@ This implies that the Dynamic Address Reconfiguration as specified in RFC 5061
 can only be used as described in this document. 
        This document obsoletes RFC 6083 and updates RFC 5061. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="draft-ietf-tsvwg-sctp-dtls-chunk-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-tsvwg-sctp-dtls-chunk.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1044,7 +1044,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1059,11 +1059,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">SCTP DTLS Chunk</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Westerlund, et al.</td>
-<td class="center">Expires 6 May 2027</td>
+<td class="center">Expires 9 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1082,12 +1082,12 @@ svg {
 <a href="https://www.rfc-editor.org/rfc/rfc5061" class="eref">5061</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-02" class="published">2 November 2026</time>
+<time datetime="2026-12-06" class="published">6 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-06">6 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-09">9 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1164,7 +1164,7 @@ can only be used as described in this document.<a href="#section-abstract-3" cla
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 6 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 9 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1310,16 +1310,19 @@ can only be used as described in this document.<a href="#section-abstract-3" cla
                 <p id="section-toc.1-1.7.2.10.1"><a href="#section-7.10" class="auto internal xref">7.10</a>. <a href="#name-read-indication-of-protecti" class="internal xref">Read Indication of Protection</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.11">
-                <p id="section-toc.1-1.7.2.11.1"><a href="#section-7.11" class="auto internal xref">7.11</a>. <a href="#name-get-aead-encryption-invocat" class="internal xref">Get AEAD Encryption Invocations</a></p>
+                <p id="section-toc.1-1.7.2.11.1"><a href="#section-7.11" class="auto internal xref">7.11</a>. <a href="#name-indication-of-first-use-of-" class="internal xref">Indication of First use of Key Epoch</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.12">
-                <p id="section-toc.1-1.7.2.12.1"><a href="#section-7.12" class="auto internal xref">7.12</a>. <a href="#name-get-aead-decryption-invocat" class="internal xref">Get AEAD Decryption Invocations</a></p>
+                <p id="section-toc.1-1.7.2.12.1"><a href="#section-7.12" class="auto internal xref">7.12</a>. <a href="#name-get-aead-encryption-invocat" class="internal xref">Get AEAD Encryption Invocations</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.13">
-                <p id="section-toc.1-1.7.2.13.1"><a href="#section-7.13" class="auto internal xref">7.13</a>. <a href="#name-get-failed-aead-decryption-" class="internal xref">Get Failed AEAD Decryption Invocations</a></p>
+                <p id="section-toc.1-1.7.2.13.1"><a href="#section-7.13" class="auto internal xref">7.13</a>. <a href="#name-get-aead-decryption-invocat" class="internal xref">Get AEAD Decryption Invocations</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.14">
-                <p id="section-toc.1-1.7.2.14.1"><a href="#section-7.14" class="auto internal xref">7.14</a>. <a href="#name-configure-replay-protection" class="internal xref">Configure Replay Protection</a></p>
+                <p id="section-toc.1-1.7.2.14.1"><a href="#section-7.14" class="auto internal xref">7.14</a>. <a href="#name-get-failed-aead-decryption-" class="internal xref">Get Failed AEAD Decryption Invocations</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.15">
+                <p id="section-toc.1-1.7.2.15.1"><a href="#section-7.15" class="auto internal xref">7.15</a>. <a href="#name-configure-replay-protection" class="internal xref">Configure Replay Protection</a></p>
 </li>
             </ul>
 </li>
@@ -1327,7 +1330,15 @@ can only be used as described in this document.<a href="#section-abstract-3" cla
             <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-socket-api-considerations" class="internal xref">Socket API Considerations</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
-                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-sctp_assoc_change-notificat" class="internal xref"><code>SCTP_ASSOC_CHANGE</code> Notification</a></p>
+                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-notifications" class="internal xref">Notifications</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.1">
+                    <p id="section-toc.1-1.8.2.1.2.1.1"><a href="#section-8.1.1" class="auto internal xref">8.1.1</a>.  <a href="#name-update-of-sctp_assoc_change" class="internal xref">Update of <code>SCTP_ASSOC_CHANGE</code> Notification</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1.2.2">
+                    <p id="section-toc.1-1.8.2.1.2.2.1"><a href="#section-8.1.2" class="auto internal xref">8.1.2</a>.  <a href="#name-a-new-sctp_dtls_new_key_eve" class="internal xref">A New <code>SCTP_DTLS_NEW_KEY_EVENT</code> Notification</a></p>
+</li>
+                </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
                 <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-a-new-flag-for-recvmsg-msg_" class="internal xref">A New Flag for <code>recvmsg()</code> (<code>MSG_PROTECTED</code>)</a></p>
@@ -3469,37 +3480,37 @@ data provided to the upper layer protocol was protected by the SCTP
 association using DTLS chunk.<a href="#section-7.10-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="get-aead-encryption-invocations">
+<div id="indication-of-first-use-of-key-epoch">
 <section id="section-7.11">
-        <h3 id="name-get-aead-encryption-invocat">
-<a href="#section-7.11" class="section-number selfRef">7.11. </a><a href="#name-get-aead-encryption-invocat" class="section-name selfRef">Get AEAD Encryption Invocations</a>
+        <h3 id="name-indication-of-first-use-of-">
+<a href="#section-7.11" class="section-number selfRef">7.11. </a><a href="#name-indication-of-first-use-of-" class="section-name selfRef">Indication of First use of Key Epoch</a>
         </h3>
-<p id="section-7.11-1">Get the number of AEAD encryption invocations (protected SCTP packets)
-for a given epoch.<a href="#section-7.11-1" class="pilcrow">¶</a></p>
-<p id="section-7.11-2">Request : Get AEAD Encryption Invocations<a href="#section-7.11-2" class="pilcrow">¶</a></p>
-<p id="section-7.11-3">Parameters :<a href="#section-7.11-3" class="pilcrow">¶</a></p>
+<p id="section-7.11-1">The API should provide an notification when the association receives a SCTP packet with a DTLS Chunk using a
+new DKC, i.e. the DTLS record's epoch field was larger in a successfully
+received and decrypted DTLS chunk for primary. First usage of
+a restart DKC should also be indicated.<a href="#section-7.11-1" class="pilcrow">¶</a></p>
+<p id="section-7.11-2">Notification:<a href="#section-7.11-2" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-7.11-4.1">
-            <p id="section-7.11-4.1.1">SCTP Association<a href="#section-7.11-4.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-7.11-3.1">
+            <p id="section-7.11-3.1.1">SCTP Association<a href="#section-7.11-3.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-7.11-4.2">
-            <p id="section-7.11-4.2.1">Restart indication<a href="#section-7.11-4.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-7.11-3.2">
+            <p id="section-7.11-3.2.1">Restart bit<a href="#section-7.11-3.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-7.11-4.3">
-            <p id="section-7.11-4.3.1">DTLS Epoch<a href="#section-7.11-4.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-7.11-3.3">
+            <p id="section-7.11-3.3.1">DTLS Epoch<a href="#section-7.11-3.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-7.11-5">Reply: AEAD Encryption Invocations<a href="#section-7.11-5" class="pilcrow">¶</a></p>
-<p id="section-7.11-6">Parameters : non-negative integer<a href="#section-7.11-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="get-aead-decryption-invocations">
+<div id="get-aead-encryption-invocations">
 <section id="section-7.12">
-        <h3 id="name-get-aead-decryption-invocat">
-<a href="#section-7.12" class="section-number selfRef">7.12. </a><a href="#name-get-aead-decryption-invocat" class="section-name selfRef">Get AEAD Decryption Invocations</a>
+        <h3 id="name-get-aead-encryption-invocat">
+<a href="#section-7.12" class="section-number selfRef">7.12. </a><a href="#name-get-aead-encryption-invocat" class="section-name selfRef">Get AEAD Encryption Invocations</a>
         </h3>
-<p id="section-7.12-1">Get the number of AEAD decryption invocations for a given epoch.<a href="#section-7.12-1" class="pilcrow">¶</a></p>
-<p id="section-7.12-2">Request : Get AEAD Decryption Invocations<a href="#section-7.12-2" class="pilcrow">¶</a></p>
+<p id="section-7.12-1">Get the number of AEAD encryption invocations (protected SCTP packets)
+for a given epoch.<a href="#section-7.12-1" class="pilcrow">¶</a></p>
+<p id="section-7.12-2">Request : Get AEAD Encryption Invocations<a href="#section-7.12-2" class="pilcrow">¶</a></p>
 <p id="section-7.12-3">Parameters :<a href="#section-7.12-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-7.12-4.1">
@@ -3512,17 +3523,17 @@ for a given epoch.<a href="#section-7.11-1" class="pilcrow">¶</a></p>
             <p id="section-7.12-4.3.1">DTLS Epoch<a href="#section-7.12-4.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-7.12-5">Reply: AEAD Decryption Invocations<a href="#section-7.12-5" class="pilcrow">¶</a></p>
+<p id="section-7.12-5">Reply: AEAD Encryption Invocations<a href="#section-7.12-5" class="pilcrow">¶</a></p>
 <p id="section-7.12-6">Parameters : non-negative integer<a href="#section-7.12-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="get-failed-aead-decryption-invocations">
+<div id="get-aead-decryption-invocations">
 <section id="section-7.13">
-        <h3 id="name-get-failed-aead-decryption-">
-<a href="#section-7.13" class="section-number selfRef">7.13. </a><a href="#name-get-failed-aead-decryption-" class="section-name selfRef">Get Failed AEAD Decryption Invocations</a>
+        <h3 id="name-get-aead-decryption-invocat">
+<a href="#section-7.13" class="section-number selfRef">7.13. </a><a href="#name-get-aead-decryption-invocat" class="section-name selfRef">Get AEAD Decryption Invocations</a>
         </h3>
-<p id="section-7.13-1">Get the number of failed AEAD decryption invocations for a given epoch.<a href="#section-7.13-1" class="pilcrow">¶</a></p>
-<p id="section-7.13-2">Request : Get Failed AEAD Decryption Invocations<a href="#section-7.13-2" class="pilcrow">¶</a></p>
+<p id="section-7.13-1">Get the number of AEAD decryption invocations for a given epoch.<a href="#section-7.13-1" class="pilcrow">¶</a></p>
+<p id="section-7.13-2">Request : Get AEAD Decryption Invocations<a href="#section-7.13-2" class="pilcrow">¶</a></p>
 <p id="section-7.13-3">Parameters :<a href="#section-7.13-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-7.13-4.1">
@@ -3535,16 +3546,39 @@ for a given epoch.<a href="#section-7.11-1" class="pilcrow">¶</a></p>
             <p id="section-7.13-4.3.1">DTLS Epoch<a href="#section-7.13-4.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-7.13-5">Reply: Failed AEAD Decryption Invocations<a href="#section-7.13-5" class="pilcrow">¶</a></p>
+<p id="section-7.13-5">Reply: AEAD Decryption Invocations<a href="#section-7.13-5" class="pilcrow">¶</a></p>
 <p id="section-7.13-6">Parameters : non-negative integer<a href="#section-7.13-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="conf_replay_protect">
+<div id="get-failed-aead-decryption-invocations">
 <section id="section-7.14">
-        <h3 id="name-configure-replay-protection">
-<a href="#section-7.14" class="section-number selfRef">7.14. </a><a href="#name-configure-replay-protection" class="section-name selfRef">Configure Replay Protection</a>
+        <h3 id="name-get-failed-aead-decryption-">
+<a href="#section-7.14" class="section-number selfRef">7.14. </a><a href="#name-get-failed-aead-decryption-" class="section-name selfRef">Get Failed AEAD Decryption Invocations</a>
         </h3>
-<p id="section-7.14-1">The DTLS replay protection in this usage is expected to be fairly
+<p id="section-7.14-1">Get the number of failed AEAD decryption invocations for a given epoch.<a href="#section-7.14-1" class="pilcrow">¶</a></p>
+<p id="section-7.14-2">Request : Get Failed AEAD Decryption Invocations<a href="#section-7.14-2" class="pilcrow">¶</a></p>
+<p id="section-7.14-3">Parameters :<a href="#section-7.14-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-7.14-4.1">
+            <p id="section-7.14-4.1.1">SCTP Association<a href="#section-7.14-4.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-7.14-4.2">
+            <p id="section-7.14-4.2.1">Restart indication<a href="#section-7.14-4.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-7.14-4.3">
+            <p id="section-7.14-4.3.1">DTLS Epoch<a href="#section-7.14-4.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-7.14-5">Reply: Failed AEAD Decryption Invocations<a href="#section-7.14-5" class="pilcrow">¶</a></p>
+<p id="section-7.14-6">Parameters : non-negative integer<a href="#section-7.14-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="conf_replay_protect">
+<section id="section-7.15">
+        <h3 id="name-configure-replay-protection">
+<a href="#section-7.15" class="section-number selfRef">7.15. </a><a href="#name-configure-replay-protection" class="section-name selfRef">Configure Replay Protection</a>
+        </h3>
+<p id="section-7.15-1">The DTLS replay protection in this usage is expected to be fairly
 robust. Its depth of handling is related to maximum network path
 reordering that the receiver expects to see during the SCTP
 association. However as the actual reordering in number of packets is
@@ -3552,24 +3586,24 @@ a combination of how delayed one packet may be compared to another,
 times the actual packet rate. This value may become larger for some
 applications and may need to be tuned. Thus, having the potential for
 setting this a more suitable value depending on the use case should be
-supported.<a href="#section-7.14-1" class="pilcrow">¶</a></p>
-<p id="section-7.14-2">Note this sets the configuration across any DTLS key context for a
-given SCTP Association and both primary and restart usages.<a href="#section-7.14-2" class="pilcrow">¶</a></p>
-<p id="section-7.14-3">Request : Configure Replay Protection<a href="#section-7.14-3" class="pilcrow">¶</a></p>
-<p id="section-7.14-4">Parameters :<a href="#section-7.14-4" class="pilcrow">¶</a></p>
+supported.<a href="#section-7.15-1" class="pilcrow">¶</a></p>
+<p id="section-7.15-2">Note this sets the configuration across any DTLS key context for a
+given SCTP Association and both primary and restart usages.<a href="#section-7.15-2" class="pilcrow">¶</a></p>
+<p id="section-7.15-3">Request : Configure Replay Protection<a href="#section-7.15-3" class="pilcrow">¶</a></p>
+<p id="section-7.15-4">Parameters :<a href="#section-7.15-4" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-7.14-5.1">
-            <p id="section-7.14-5.1.1">SCTP Association<a href="#section-7.14-5.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-7.15-5.1">
+            <p id="section-7.15-5.1.1">SCTP Association<a href="#section-7.15-5.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-7.14-5.2">
-            <p id="section-7.14-5.2.1">Restart indication<a href="#section-7.14-5.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-7.15-5.2">
+            <p id="section-7.15-5.2.1">Restart indication<a href="#section-7.15-5.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-7.14-5.3">
-            <p id="section-7.14-5.3.1">Configuration parameters<a href="#section-7.14-5.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-7.15-5.3">
+            <p id="section-7.15-5.3.1">Configuration parameters<a href="#section-7.15-5.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-7.14-6">Reply: Replay Protection Configured<a href="#section-7.14-6" class="pilcrow">¶</a></p>
-<p id="section-7.14-7">Parameters : true or false<a href="#section-7.14-7" class="pilcrow">¶</a></p>
+<p id="section-7.15-6">Reply: Replay Protection Configured<a href="#section-7.15-6" class="pilcrow">¶</a></p>
+<p id="section-7.15-7">Parameters : true or false<a href="#section-7.15-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -3593,15 +3627,110 @@ changed functionality or gained experience during the implementation.<a href="#s
 <p id="section-8-4">A socket API implementation based on <span>[<a href="#RFC6458" class="cite xref">RFC6458</a>]</span> is extended by supporting
 several new <code>IPPROTO_SCTP</code>-level socket options and a new flag for
 <code>recvmsg()</code>.<a href="#section-8-4" class="pilcrow">¶</a></p>
-<div id="sctpassocchange-notification">
+<div id="notifications">
 <section id="section-8.1">
-        <h3 id="name-sctp_assoc_change-notificat">
-<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-sctp_assoc_change-notificat" class="section-name selfRef"><code>SCTP_ASSOC_CHANGE</code> Notification</a>
+        <h3 id="name-notifications">
+<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-notifications" class="section-name selfRef">Notifications</a>
         </h3>
-<p id="section-8.1-1">When an <code>SCTP_ASSOC_CHANGE</code> notification (specified in <span><a href="https://rfc-editor.org/rfc/rfc6458#section-6.1.1" class="relref">Section 6.1.1</a> of [<a href="#RFC6458" class="cite xref">RFC6458</a>]</span>) is delivered indicating a <code>sac_state</code> of <code>SCTP_COMM_UP</code> or
+<div id="update-of-sctpassocchange-notification">
+<section id="section-8.1.1">
+          <h4 id="name-update-of-sctp_assoc_change">
+<a href="#section-8.1.1" class="section-number selfRef">8.1.1. </a><a href="#name-update-of-sctp_assoc_change" class="section-name selfRef">Update of <code>SCTP_ASSOC_CHANGE</code> Notification</a>
+          </h4>
+<p id="section-8.1.1-1">When an <code>SCTP_ASSOC_CHANGE</code> notification (specified in <span><a href="https://rfc-editor.org/rfc/rfc6458#section-6.1.1" class="relref">Section 6.1.1</a> of [<a href="#RFC6458" class="cite xref">RFC6458</a>]</span>) is delivered indicating a <code>sac_state</code> of <code>SCTP_COMM_UP</code> or
 <code>SCTP_RESTART</code> for an SCTP association where both peers support the
 DTLS chunk, <code>SCTP_ASSOC_SUPPORTS_DTLS</code> should be listed in the
-<code>sac_info</code> field.<a href="#section-8.1-1" class="pilcrow">¶</a></p>
+<code>sac_info</code> field.<a href="#section-8.1.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="a-new-sctpdtlsnewkeyevent-notification">
+<section id="section-8.1.2">
+          <h4 id="name-a-new-sctp_dtls_new_key_eve">
+<a href="#section-8.1.2" class="section-number selfRef">8.1.2. </a><a href="#name-a-new-sctp_dtls_new_key_eve" class="section-name selfRef">A New <code>SCTP_DTLS_NEW_KEY_EVENT</code> Notification</a>
+          </h4>
+<p id="section-8.1.2-1">The <code>union sctp_notification {}</code> is extended to contain a new field
+<code>sn_dtls_new_epoch_event</code>:<a href="#section-8.1.2-1" class="pilcrow">¶</a></p>
+<div class="lang-c sourcecode" id="section-8.1.2-2">
+<pre>
+union sctp_notification {
+        struct sctp_tlv {
+                uint16_t sn_type; /* Notification type. */
+                uint16_t sn_flags;
+                uint32_t sn_length;
+        } sn_header;
+        ...
+        struct sctp_dtls_new_key_event sn_dtls_new_key_event;
+        ...
+}
+</pre><a href="#section-8.1.2-2" class="pilcrow">¶</a>
+</div>
+<p id="section-8.1.2-3">This event uses the <code>sn_type</code> <code>SCTP_DTLS_NEW_KEY_EVENT</code> and is
+provided whenever a received DTLS chunk was successfully processed with
+the specified receive key the first time.<a href="#section-8.1.2-3" class="pilcrow">¶</a></p>
+<p id="section-8.1.2-4"><code>struct sctp_dtls_new_key_event</code> is defined as<a href="#section-8.1.2-4" class="pilcrow">¶</a></p>
+<div class="lang-c sourcecode" id="section-8.1.2-5">
+<pre>
+struct sctp_dtls_new_key_event {
+        uint16_t sdnk_type;
+        uint16_t sdnk_flags;
+        uint32_t sdnk_length;
+        sctp_assoc_t sdnk_assoc_id;
+        uint32_t sdnk_restart;
+        uint64_t sdnk_epoch;
+};
+</pre><a href="#section-8.1.2-5" class="pilcrow">¶</a>
+</div>
+<span class="break"></span><dl class="dlParallel" id="section-8.1.2-6">
+            <dt id="section-8.1.2-6.1">
+<code>sdnk_type</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-8.1.2-6.2">
+              <p id="section-8.1.2-6.2.1">This field is <code>SCTP_DTLS_NEW_KEY_EVENT</code>.<a href="#section-8.1.2-6.2.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-8.1.2-6.3">
+<code>sdnk_flags</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-8.1.2-6.4">
+              <p id="section-8.1.2-6.4.1">This field is 0.<a href="#section-8.1.2-6.4.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-8.1.2-6.5">
+<code>sdnk_length</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-8.1.2-6.6">
+              <p id="section-8.1.2-6.6.1">This field is the total length in bytes of the delivered event,
+including the header.<a href="#section-8.1.2-6.6.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-8.1.2-6.7">
+<code>sdnk_assoc_id</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-8.1.2-6.8">
+              <p id="section-8.1.2-6.8.1">This association id field holds the identifier for the association.
+All notifications for a given association have the same association
+identifier.
+For one-to-one style sockets, this field is ignored.<a href="#section-8.1.2-6.8.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-8.1.2-6.9">
+<code>sdnk_restart</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-8.1.2-6.10">
+              <p id="section-8.1.2-6.10.1">If the value is 0, the primary key for epoch <code>sdnk_epoch</code> was
+successfully used the first time, if the value is different from 0,
+the restart key for epoch <code>sdnk_epoch</code> was successfully used the
+first time.<a href="#section-8.1.2-6.10.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-8.1.2-6.11">
+<code>sdnk_epoch</code>:</dt>
+            <dd style="margin-left: 1.5em" id="section-8.1.2-6.12">
+              <p id="section-8.1.2-6.12.1">The primary or restart (indicated by <code>sdnk_restart</code>) key for epoch
+<code>sdnk_epoch</code> was successfully used the first time.<a href="#section-8.1.2-6.12.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+<p id="section-8.1.2-7">The handling of the <code>IPPROTO_SCTP</code>-level socket option <code>SCTP_EVENT</code> in
+<code>getsockopt()</code> and <code>setsockopt()</code> needs to be extended to support events
+of type <code>SCTP_DTLS_NEW_KEY_EVENT</code>.<a href="#section-8.1.2-7" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="a-new-flag-for-recvmsg-msgprotected">
@@ -4892,7 +5021,7 @@ thank Russ Housley for his review.<a href="#section-11-1" class="pilcrow">¶</a>
 <dd class="break"></dd>
 <dt id="I-D.porfiri-tsvwg-sctp-dtls-handshake">[I-D.porfiri-tsvwg-sctp-dtls-handshake]</dt>
         <dd>
-<span class="refAuthor">Westerlund, M.</span>, <span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Porfiri, C.</span>, and <span class="refAuthor">M. Tüxen</span>, <span class="refTitle">"Transport Layer Security (TLS) based Key Management of the Stream Control Transmission Protocol (SCTP) DTLS Chunk"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-porfiri-tsvwg-sctp-dtls-handshake-02</span>, <time datetime="2026-10-08" class="refDate">8 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-porfiri-tsvwg-sctp-dtls-handshake-02">https://datatracker.ietf.org/doc/html/draft-porfiri-tsvwg-sctp-dtls-handshake-02</a>&gt;</span>. </dd>
+<span class="refAuthor">Westerlund, M.</span>, <span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Porfiri, C.</span>, and <span class="refAuthor">M. Tüxen</span>, <span class="refTitle">"Transport Layer Security (TLS) based Key Management of the Stream Control Transmission Protocol (SCTP) DTLS Chunk"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-porfiri-tsvwg-sctp-dtls-handshake-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-porfiri-tsvwg-sctp-dtls-handshake-03">https://datatracker.ietf.org/doc/html/draft-porfiri-tsvwg-sctp-dtls-handshake-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="ETSI-TS-38.413">[ETSI-TS-38.413]</dt>
       <dd>

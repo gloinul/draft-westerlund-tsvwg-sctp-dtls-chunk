@@ -7,8 +7,8 @@ Internet-Draft                                         J. Preuß Mattsson
 Obsoletes: 6083 (if approved)                                 C. Porfiri
 Updates: 5061 (if approved)                                     Ericsson
 Intended status: Standards Track                                M. Tüxen
-Expires: 3 May 2027                      Münster Univ. of Appl. Sciences
-                                                         30 October 2026
+Expires: 9 June 2027                     Münster Univ. of Appl. Sciences
+                                                         6 December 2026
 
 
          Stream Control Transmission Protocol (SCTP) DTLS Chunk
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 May 2027.
+   This Internet-Draft will expire on 9 June 2027.
 
 Copyright Notice
 
@@ -119,12 +119,15 @@ Table of Contents
      7.8.  Set Key to Use
      7.9.  Require Protected SCTP Packets
      7.10. Read Indication of Protection
-     7.11. Get AEAD Encryption Invocations
-     7.12. Get AEAD Decryption Invocations
-     7.13. Get Failed AEAD Decryption Invocations
-     7.14. Configure Replay Protection
+     7.11. Indication of First use of Key Epoch
+     7.12. Get AEAD Encryption Invocations
+     7.13. Get AEAD Decryption Invocations
+     7.14. Get Failed AEAD Decryption Invocations
+     7.15. Configure Replay Protection
    8.  Socket API Considerations
-     8.1.  SCTP_ASSOC_CHANGE Notification
+     8.1.  Notifications
+       8.1.1.  Update of SCTP_ASSOC_CHANGE Notification
+       8.1.2.  A New SCTP_DTLS_NEW_KEY_EVENT Notification
      8.2.  A New Flag for recvmsg() (MSG_PROTECTED)
      8.3.  Functions
        8.3.1.  sctp_dtls_nr_cipher_suites()
@@ -1330,7 +1333,23 @@ Table of Contents
    the data provided to the upper layer protocol was protected by the
    SCTP association using DTLS chunk.
 
-7.11.  Get AEAD Encryption Invocations
+7.11.  Indication of First use of Key Epoch
+
+   The API should provide an notification when the association receives
+   a SCTP packet with a DTLS Chunk using a new DKC, i.e. the DTLS
+   record's epoch field was larger in a successfully received and
+   decrypted DTLS chunk for primary.  First usage of a restart DKC
+   should also be indicated.
+
+   Notification:
+
+   *  SCTP Association
+
+   *  Restart bit
+
+   *  DTLS Epoch
+
+7.12.  Get AEAD Encryption Invocations
 
    Get the number of AEAD encryption invocations (protected SCTP
    packets) for a given epoch.
@@ -1349,7 +1368,7 @@ Table of Contents
 
    Parameters : non-negative integer
 
-7.12.  Get AEAD Decryption Invocations
+7.13.  Get AEAD Decryption Invocations
 
    Get the number of AEAD decryption invocations for a given epoch.
 
@@ -1367,7 +1386,7 @@ Table of Contents
 
    Parameters : non-negative integer
 
-7.13.  Get Failed AEAD Decryption Invocations
+7.14.  Get Failed AEAD Decryption Invocations
 
    Get the number of failed AEAD decryption invocations for a given
    epoch.
@@ -1386,7 +1405,7 @@ Table of Contents
 
    Parameters : non-negative integer
 
-7.14.  Configure Replay Protection
+7.15.  Configure Replay Protection
 
    The DTLS replay protection in this usage is expected to be fairly
    robust.  Its depth of handling is related to maximum network path
@@ -1436,13 +1455,70 @@ Table of Contents
    supporting several new IPPROTO_SCTP-level socket options and a new
    flag for recvmsg().
 
-8.1.  SCTP_ASSOC_CHANGE Notification
+8.1.  Notifications
+
+8.1.1.  Update of SCTP_ASSOC_CHANGE Notification
 
    When an SCTP_ASSOC_CHANGE notification (specified in Section 6.1.1 of
    [RFC6458]) is delivered indicating a sac_state of SCTP_COMM_UP or
    SCTP_RESTART for an SCTP association where both peers support the
    DTLS chunk, SCTP_ASSOC_SUPPORTS_DTLS should be listed in the sac_info
    field.
+
+8.1.2.  A New SCTP_DTLS_NEW_KEY_EVENT Notification
+
+   The union sctp_notification {} is extended to contain a new field
+   sn_dtls_new_epoch_event:
+
+   union sctp_notification {
+           struct sctp_tlv {
+                   uint16_t sn_type; /* Notification type. */
+                   uint16_t sn_flags;
+                   uint32_t sn_length;
+           } sn_header;
+           ...
+           struct sctp_dtls_new_key_event sn_dtls_new_key_event;
+           ...
+   }
+
+   This event uses the sn_type SCTP_DTLS_NEW_KEY_EVENT and is provided
+   whenever a received DTLS chunk was successfully processed with the
+   specified receive key the first time.
+
+   struct sctp_dtls_new_key_event is defined as
+
+   struct sctp_dtls_new_key_event {
+           uint16_t sdnk_type;
+           uint16_t sdnk_flags;
+           uint32_t sdnk_length;
+           sctp_assoc_t sdnk_assoc_id;
+           uint32_t sdnk_restart;
+           uint64_t sdnk_epoch;
+   };
+
+   sdnk_type:  This field is SCTP_DTLS_NEW_KEY_EVENT.
+
+   sdnk_flags:  This field is 0.
+
+   sdnk_length:  This field is the total length in bytes of the
+      delivered event, including the header.
+
+   sdnk_assoc_id:  This association id field holds the identifier for
+      the association.  All notifications for a given association have
+      the same association identifier.  For one-to-one style sockets,
+      this field is ignored.
+
+   sdnk_restart:  If the value is 0, the primary key for epoch
+      sdnk_epoch was successfully used the first time, if the value is
+      different from 0, the restart key for epoch sdnk_epoch was
+      successfully used the first time.
+
+   sdnk_epoch:  The primary or restart (indicated by sdnk_restart) key
+      for epoch sdnk_epoch was successfully used the first time.
+
+   The handling of the IPPROTO_SCTP-level socket option SCTP_EVENT in
+   getsockopt() and setsockopt() needs to be extended to support events
+   of type SCTP_DTLS_NEW_KEY_EVENT.
 
 8.2.  A New Flag for recvmsg() (MSG_PROTECTED)
 
@@ -2202,9 +2278,9 @@ Table of Contents
               Tüxen, "Transport Layer Security (TLS) based Key
               Management of the Stream Control Transmission Protocol
               (SCTP) DTLS Chunk", Work in Progress, Internet-Draft,
-              draft-porfiri-tsvwg-sctp-dtls-handshake-02, 8 October
+              draft-porfiri-tsvwg-sctp-dtls-handshake-03, 2 November
               2026, <https://datatracker.ietf.org/doc/html/draft-
-              porfiri-tsvwg-sctp-dtls-handshake-02>.
+              porfiri-tsvwg-sctp-dtls-handshake-03>.
 
    [ETSI-TS-38.413]
               "NG Application Protocol (NGAP) version 18.5.0 Release
