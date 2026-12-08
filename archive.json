@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T05:18:21.031185+00:00",
+  "timestamp": "2026-12-08T09:22:53.133663+00:00",
   "repo": "gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk",
   "labels": [
     {
@@ -2560,7 +2560,7 @@
       "labels": [],
       "body": "Section 8.1.2 fires only for \"a  higher epoch than any previously successfully processed DTLS chunk\"  and has no Restart indication (`sdne_flags` is 0). After a restart,  the previously processed chunks used the old Restart DKC, whose epoch  is always 3 or higher. The new Primary DKC uses epoch 3, which is never higher, so the event cannot fire.\n\nI suggest to make the SCTP_DTLS_NEW_EPOCH_EVENT  to fire any  first time a DKC is successfully used for decrypting a Crypto Chunk\n\nExample: \nwrite(DKC) --> set the DKC and the associated flag \"already used\" to false\n\nif decrypt(chunk,DKC) == SUCCESS and DKC.already_used == false --> send the event SCTP_DTLS_NEW_EPOCH_EVENT \n\nIt will be th KM, according to internal state, to use or discard it.\n",
       "createdAt": "2026-11-24T14:11:59Z",
-      "updatedAt": "2026-11-24T15:17:46Z",
+      "updatedAt": "2026-12-06T21:40:44Z",
       "closedAt": null,
       "comments": [
         {
@@ -10118,6 +10118,59 @@
           "body": "when receives a message protected with a new DKC.\n",
           "createdAt": "2026-11-18T16:17:30Z",
           "updatedAt": "2026-11-18T16:17:30Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 191,
+      "id": "PR_kwDOKszxDc8AAAABUpmQpA",
+      "title": "SCTP_DTLS_NEW_EPOCH_EVENT -> SCTP_DTLS_NEW_KEY_EVENT",
+      "url": "https://github.com/gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk/pull/191",
+      "state": "OPEN",
+      "author": "tuexen",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Make clear that the event is provided whenever a receive key is used successfully the first time. Provide the epoch and whether the primary or restart key for the epoch was used. This fixes #188.",
+      "createdAt": "2026-12-06T21:40:42Z",
+      "updatedAt": "2026-12-07T09:53:01Z",
+      "baseRepository": "gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk",
+      "baseRefName": "main",
+      "baseRefOid": "36d12afa8061e6475256c2c377f4721df73970a3",
+      "headRepository": "gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk",
+      "headRefName": "issue188",
+      "headRefOid": "62f7493a119d3f463b4edbfd5032f5e22e3d1b09",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOKszxDc8AAAABcpAWJQ",
+          "commit": {
+            "abbreviatedOid": "62f7493"
+          },
+          "author": "teiclap",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-07T07:08:08Z",
+          "updatedAt": "2026-12-07T07:08:08Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOKszxDc8AAAABcq4ooQ",
+          "commit": {
+            "abbreviatedOid": "62f7493"
+          },
+          "author": "gloinul",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-07T09:53:01Z",
+          "updatedAt": "2026-12-07T09:53:01Z",
           "comments": []
         }
       ]
