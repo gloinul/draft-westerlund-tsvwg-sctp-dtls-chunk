@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T09:22:53.133663+00:00",
+  "timestamp": "2026-12-17T04:15:04.788301+00:00",
   "repo": "gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk",
   "labels": [
     {
@@ -2549,7 +2549,7 @@
       "id": "I_kwDOKszxDc8AAAABiGubpQ",
       "title": "SCTP_DTLS_NEW_EPOCH_EVENT doesn't fire after restart",
       "url": "https://github.com/gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk/issues/188",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "teiclap",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -2560,8 +2560,8 @@
       "labels": [],
       "body": "Section 8.1.2 fires only for \"a  higher epoch than any previously successfully processed DTLS chunk\"  and has no Restart indication (`sdne_flags` is 0). After a restart,  the previously processed chunks used the old Restart DKC, whose epoch  is always 3 or higher. The new Primary DKC uses epoch 3, which is never higher, so the event cannot fire.\n\nI suggest to make the SCTP_DTLS_NEW_EPOCH_EVENT  to fire any  first time a DKC is successfully used for decrypting a Crypto Chunk\n\nExample: \nwrite(DKC) --> set the DKC and the associated flag \"already used\" to false\n\nif decrypt(chunk,DKC) == SUCCESS and DKC.already_used == false --> send the event SCTP_DTLS_NEW_EPOCH_EVENT \n\nIt will be th KM, according to internal state, to use or discard it.\n",
       "createdAt": "2026-11-24T14:11:59Z",
-      "updatedAt": "2026-12-06T21:40:44Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-16T12:22:54Z",
+      "closedAt": "2026-12-16T12:22:54Z",
       "comments": [
         {
           "author": "gloinul",
@@ -10127,24 +10127,26 @@
       "id": "PR_kwDOKszxDc8AAAABUpmQpA",
       "title": "SCTP_DTLS_NEW_EPOCH_EVENT -> SCTP_DTLS_NEW_KEY_EVENT",
       "url": "https://github.com/gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk/pull/191",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "tuexen",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Make clear that the event is provided whenever a receive key is used successfully the first time. Provide the epoch and whether the primary or restart key for the epoch was used. This fixes #188.",
       "createdAt": "2026-12-06T21:40:42Z",
-      "updatedAt": "2026-12-07T09:53:01Z",
+      "updatedAt": "2026-12-16T12:22:53Z",
       "baseRepository": "gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk",
       "baseRefName": "main",
       "baseRefOid": "36d12afa8061e6475256c2c377f4721df73970a3",
       "headRepository": "gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk",
       "headRefName": "issue188",
       "headRefOid": "62f7493a119d3f463b4edbfd5032f5e22e3d1b09",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-16T12:22:53Z",
+      "mergedAt": "2026-12-16T12:22:53Z",
+      "mergedBy": "gloinul",
+      "mergeCommit": {
+        "oid": "b195b60d10e8d1b003c4f2e3c6170a646a7c9415"
+      },
       "comments": [],
       "reviews": [
         {
