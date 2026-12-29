@@ -7,8 +7,8 @@ Internet-Draft                                         J. Preuß Mattsson
 Obsoletes: 6083 (if approved)                                 C. Porfiri
 Updates: 5061 (if approved)                                     Ericsson
 Intended status: Standards Track                                M. Tüxen
-Expires: 19 June 2027                    Münster Univ. of Appl. Sciences
-                                                        16 December 2026
+Expires: 2 July 2027                     Münster Univ. of Appl. Sciences
+                                                        29 December 2026
 
 
          Stream Control Transmission Protocol (SCTP) DTLS Chunk
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 19 June 2027.
+   This Internet-Draft will expire on 2 July 2027.
 
 Copyright Notice
 
@@ -195,7 +195,7 @@ Table of Contents
 
    Figure 1 is an example illustrating the DTLS chunk processing in
    regard to SCTP and the Upper Layer Protocol (ULP) using DTLS 1.3 as
-   the crytptographic core of the DTLS Key Management Method.  Here the
+   the cryptographic core of the DTLS Key Management Method.  Here the
    DTLS Key Management Method provides validation, i.e. using
    certificates, handshaking, updating policies etc.
 
@@ -208,7 +208,7 @@ Table of Contents
          |               | | | |  +---------------------+ | | |
          |               | | | |                          | | |
          |               | | | |  +---------------------+ | | |
-         |               | | | +--+    Key Management   + | | |
+         |               | | | +--+    Key Management   | | | |
          |               | | | |  +----------+----------+ | | |
          |               | | | |             |            | | |
          |               | | | | ContentType |            | | |
@@ -346,12 +346,12 @@ Table of Contents
    Key Material:  Key material is all cryptographic information needed
       for protection operation in one direction.
 
-   Protected SCTP Association:  an SCTP Association implementing DTLS
+   Protected SCTP Association:  An SCTP Association implementing DTLS
       Chunk as described in this document providing encryption,
       integrity protection and replay protection to all SCTP chunks in
       SCTP packets.
 
-   SCTP Association:  an association as defined in [RFC9260].
+   SCTP Association:  An association as defined in [RFC9260].
 
 3.  Protocol Considerations
 
@@ -477,8 +477,8 @@ Table of Contents
       This value MUST be set to 0x8006.  Note that this parameter type
       requires the receiver to ignore the parameter and continue
       processing if the parameter type is not supported.  This is
-      accomplished (as described Section 3.2.1 of [RFC9260]) by the use
-      of the upper bits of the parameter type.
+      accomplished (as described in Section 3.2.1 of [RFC9260]) by the
+      use of the upper bits of the parameter type.
 
    Parameter Length: 16 bits (unsigned integer)
       This value holds the length of the parameter in bytes, which is
@@ -729,8 +729,8 @@ Table of Contents
    Strict DTLS mode:  The SCTP endpoint wants to use the DTLS chunk and
       is not willing to operate without DTLS chunk protection.
 
-   Loose DTLS mode:  The SCTP endpoint want to use the DTLS chunk but is
-      willing to operate without DTLS chunk protection.
+   Loose DTLS mode:  The SCTP endpoint wants to use the DTLS chunk but
+      is willing to operate without DTLS chunk protection.
 
    A received DTLS Key Management Parameter is compatible, if the
    following two conditions are satisfied:
@@ -856,9 +856,9 @@ Table of Contents
    Upon receipt of an SCTP packet in which a DTLS chunk is bundled with
    any other chunk, the entire packet MUST be silently discarded.
 
-   After the application or key managment method has restricted the SCTP
-   packet handling to protected SCTP packets only, an SCTP packet not
-   containing a DTLS chunk MUST be silently discarded unless they
+   After the application or key management method has restricted the
+   SCTP packet handling to protected SCTP packets only, an SCTP packet
+   not containing a DTLS chunk MUST be silently discarded unless they
    contain an INIT or INIT-ACK chunk.  The later may be received during
    a SCTP restart procedure, see Section 5.4.
 
@@ -1059,7 +1059,7 @@ Table of Contents
    This API enables the cryptographic protection operations performed to
    allow transmission and reception of the DTLS Records in the DTLS
    chunk.  This API includes the information necessary to handle any
-   AEAD cipher suite defined to work with DTLS.  The API enable setting
+   AEAD cipher suite defined to work with DTLS.  The API enables setting
    record payload key, sequence number keys, and initialization vector
    (IV) for primary and restart DTLS contexts in both send and receive
    direction.  This is the traffic keying material required for the
@@ -1143,11 +1143,11 @@ Table of Contents
    *  Key Management Method:  The selected Key Management Method as a
          DTLS Key Management Identifier.
 
-   *  Down Grade Prevention Data:  In network byte order the whole of
-         the DTLS Key Management Parameter including header and
-         excluding padding that the endpoint with the client role
-         offered, followed by the corresponding parameter content of the
-         endpoint with the server role in separable records.
+   *  Downgrade Prevention Data:  In network byte order the whole of the
+         DTLS Key Management Parameter including header and excluding
+         padding that the endpoint with the client role offered,
+         followed by the corresponding parameter content of the endpoint
+         with the server role in separable records.
 
 7.3.  Cipher Suite Capabilities
 
