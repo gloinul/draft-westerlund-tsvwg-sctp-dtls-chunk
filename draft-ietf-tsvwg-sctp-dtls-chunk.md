@@ -118,7 +118,7 @@ rekey the protection operations.
 
 {{sctp-DTLS-chunk-layering}} is an example illustrating the DTLS chunk
 processing in regard to SCTP and the Upper Layer Protocol (ULP) using
-DTLS 1.3 as the crytptographic core of the  DTLS Key Management Method.
+DTLS 1.3 as the cryptographic core of the  DTLS Key Management Method.
 Here the DTLS Key Management Method provides validation, i.e. using certificates,
 handshaking, updating policies etc.
 
@@ -132,7 +132,7 @@ handshaking, updating policies etc.
 |               | | | |  +---------------------+ | | |
 |               | | | |                          | | |
 |               | | | |  +---------------------+ | | |
-|               | | | +--+    Key Management   + | | |
+|               | | | +--+    Key Management   | | | |
 |               | | | |  +----------+----------+ | | |
 |               | | | |             |            | | |
 |               | | | | ContentType |            | | |
@@ -271,13 +271,13 @@ Key Material:
 
 Protected SCTP Association:
 
-: an SCTP Association implementing DTLS Chunk as described in this document
+: An SCTP Association implementing DTLS Chunk as described in this document
   providing encryption, integrity protection and replay protection to all
   SCTP chunks in SCTP packets.
 
 SCTP Association:
 
-: an association as defined in {{RFC9260}}.
+: An association as defined in {{RFC9260}}.
 
 # Protocol Considerations
 
@@ -399,7 +399,7 @@ Parameter Type: 16 bits (unsigned integer)
 : This value MUST be set to 0x8006.
   Note that this parameter type requires the receiver to ignore the
   parameter and continue processing if the parameter type is not supported.
-  This is accomplished (as described {{Section 3.2.1 of RFC9260}}) by
+  This is accomplished (as described in {{Section 3.2.1 of RFC9260}}) by
   the use of the upper bits of the parameter type.
 
 Parameter Length: 16 bits (unsigned integer)
@@ -667,7 +667,7 @@ Strict DTLS mode:
   without DTLS chunk protection.
 
 Loose DTLS mode:
-: The SCTP endpoint want to use the DTLS chunk but is willing to operate without
+: The SCTP endpoint wants to use the DTLS chunk but is willing to operate without
   DTLS chunk protection.
 
 A received DTLS Key Management Parameter is compatible, if the following two
@@ -792,7 +792,7 @@ Upon receipt of an SCTP packet in which a DTLS chunk is bundled with any
 other chunk, the entire packet MUST be silently discarded.
 
 
-After the application or key managment method has restricted the SCTP packet handling to protected
+After the application or key management method has restricted the SCTP packet handling to protected
 SCTP packets only, an SCTP packet not containing a DTLS chunk MUST be
 silently discarded unless they contain an INIT or INIT-ACK chunk. The later
 may be received during a SCTP restart procedure, see {{sec-restart}}.
@@ -988,7 +988,7 @@ implementations.
 This API enables the cryptographic protection operations performed to
 allow transmission and reception of the DTLS Records in the DTLS
 chunk. This API includes the information necessary to handle any AEAD
-cipher suite defined to work with DTLS. The API enable setting record
+cipher suite defined to work with DTLS. The API enables setting record
 payload key, sequence number keys, and initialization vector (IV) for
 primary and restart DTLS contexts in both send and receive
 direction. This is the traffic keying material required for the record
@@ -1071,7 +1071,7 @@ Parameters:
 * Key Management Method:
 : The selected Key Management Method as a DTLS Key Management Identifier.
 
-* Down Grade Prevention Data:
+* Downgrade Prevention Data:
 : In network byte order the whole of the DTLS Key Management Parameter
   including header and excluding padding that the endpoint with the
   client role offered, followed by the corresponding parameter content
